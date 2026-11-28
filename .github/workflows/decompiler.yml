@@ -1,0 +1,111 @@
+name: Decompiler
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: "Dropbox direct download link (dl=1)"
+        required: true
+        type: string
+      module_dir:
+        description: "Output module folder"
+        required: false
+        default: "clonelib"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  decompile:
+    runs-on: ubuntu-latest
+    env:
+      APKTOOL_VERSION: "2.9.3"
+      DEX2JAR_VERSION: "v2.4"
+      MODULE: ${{ inputs.module_dir }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Download APK from Dropbox
+        run: |
+          URL="${{ inputs.apk_url }}"
+          # dl=0 হলে dl=1 করে দেয়
+          URL="${URL/dl=0/dl=1}"
+          case "$URL" in *dl=1*) ;; *) URL="${URL}&dl=1" ;; esac
+          curl -L --fail --retry 3 -o app.apk "$URL"
+          ls -lh app.apk
+          unzip -tq app.apk
+
+      - name: Download apktool
+        run: |
+          curl -L --fail -o apktool.jar \
+            "https://github.com/iBotPeaches/Apktool/releases/download/v${APKTOOL_VERSION}/apktool_${APKTOOL_VERSION}.jar"
+
+      - name: Download dex2jar
+        run: |
+          curl -L --fail -o dex-tools.zip \
+            "https://github.com/pxb1988/dex2jar/releases/download/${DEX2JAR_VERSION}/dex-tools-${DEX2JAR_VERSION}.zip"
+          unzip -q dex-tools.zip -d dex-tools
+          D2J_DIR=$(dirname "$(find dex-tools -name d2j-dex2jar.sh | head -n1)")
+          echo "D2J_DIR=$D2J_DIR" >> $GITHUB_ENV
+          chmod +x "$D2J_DIR"/*.sh
+
+      - name: Prepare output folders
+        run: |
+          rm -rf "$MODULE/decompiled"
+          mkdir -p "$MODULE/decompiled/dex" "$MODULE/decompiled/jar" \
+                   "$MODULE/decompiled/lib" "$MODULE/tools/dex2jar/lib"
+
+      - name: Apktool decode (res + manifest)
+        run: |
+          java -jar apktool.jar d -f -s app.apk -o apk_out
+          rm -rf "$MODULE/decompiled/res"
+          cp -r apk_out/res "$MODULE/decompiled/res"
+          cp apk_out/AndroidManifest.xml "$MODULE/decompiled/AndroidManifest.xml"
+          # assets থাকলে
+          if [ -d apk_out/assets ]; then
+            rm -rf "$MODULE/decompiled/assets"
+            cp -r apk_out/assets "$MODULE/decompiled/assets"
+          fi
+
+      - name: Extract dex and lib directly from APK
+        run: |
+          mkdir raw && unzip -q app.apk -d raw
+          cp raw/classes*.dex "$MODULE/decompiled/dex/"
+          if [ -d raw/lib ]; then
+            cp -r raw/lib/* "$MODULE/decompiled/lib/"
+          fi
+          echo "== dex =="; ls -lh "$MODULE/decompiled/dex"
+          echo "== lib =="; find "$MODULE/decompiled/lib" -name "*.so" | head -50
+
+      - name: dex to jar
+        run: |
+          for dex in "$MODULE"/decompiled/dex/*.dex; do
+            name=$(basename "$dex" .dex)
+            "$D2J_DIR/d2j-dex2jar.sh" -f \
+              -o "$MODULE/decompiled/jar/$name.jar" "$dex" \
+              || echo "WARN: $name convert হয়নি"
+          done
+          ls -lh "$MODULE/decompiled/jar"
+
+      - name: Save dex2jar tool libs (for Gradle build)
+        run: |
+          cp "$D2J_DIR"/lib/*.jar "$MODULE/tools/dex2jar/lib/"
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "$MODULE"
+          if git diff --cached --quiet; then
+            echo "কোনো পরিবর্তন নেই"
+          else
+            git commit -m "Decompiled APK: dex, jar, jniLibs, res, manifest"
+            git pull --rebase origin "${{ github.ref_name }}" || true
+            git push origin HEAD:"${{ github.ref_name }}"
+          fi
