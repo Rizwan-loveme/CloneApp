@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/rootLayout" android:background="@drawable/main_bg" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <RelativeLayout android:layout_width="fill_parent" android:layout_height="50.0dip">
+            <TextView android:textSize="18.0sp" android:textColor="@color/black" android:paddingLeft="20.0dip" android:paddingRight="20.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_name" android:layout_alignParentLeft="true" android:layout_centerVertical="true" />
+            <LinearLayout android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_alignParentRight="true" android:layout_centerVertical="true">
+                <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/ll_normal_top" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <ImageView android:id="@id/iv_up_apks" android:paddingLeft="10.0dip" android:paddingRight="10.0dip" android:visibility="gone" android:layout_width="38.0dip" android:layout_height="fill_parent" android:src="@drawable/icon_apk_uploading" />
+                    <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <ImageView android:id="@id/iv_btn_clean" android:paddingLeft="10.0dip" android:paddingRight="10.0dip" android:layout_width="38.0dip" android:layout_height="fill_parent" android:src="@drawable/home_clean" />
+                        <View android:layout_gravity="center|right|top" android:id="@id/v_clean_dot" android:background="@drawable/bg_cycle_red" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="1.0dip" android:layout_marginRight="5.0dip" />
+                    </FrameLayout>
+                    <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <ImageView android:id="@id/iv_btn_active" android:paddingLeft="10.0dip" android:paddingRight="10.0dip" android:layout_width="38.0dip" android:layout_height="fill_parent" android:src="@drawable/home_active" />
+                        <View android:layout_gravity="center|right|top" android:id="@id/v_active_dot" android:background="@drawable/bg_cycle_red" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="1.0dip" android:layout_marginRight="5.0dip" />
+                    </FrameLayout>
+                    <ImageView android:id="@id/iv_btn_search" android:paddingLeft="10.0dip" android:paddingRight="10.0dip" android:layout_width="38.0dip" android:layout_height="fill_parent" android:src="@drawable/home_search_icon" />
+                    <FrameLayout android:id="@id/fl_menu" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true">
+                        <ImageView android:layout_gravity="center" android:id="@id/btn_menu" android:paddingLeft="10.0dip" android:paddingRight="20.0dip" android:layout_width="48.0dip" android:layout_height="wrap_content" android:src="@drawable/home_menu" android:minHeight="48.0dip" android:contentDescription="menu" />
+                        <View android:layout_gravity="center|right|top" android:id="@id/v_fb_dot" android:background="@drawable/bg_cycle_red" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="12.0dip" android:layout_marginRight="14.0dip" />
+                    </FrameLayout>
+                </LinearLayout>
+                <TextView android:textSize="12.0sp" android:textColor="@color/black333" android:id="@id/tv_location_edit_exit" android:background="@drawable/bg_round_white_min" android:paddingLeft="15.0dip" android:paddingTop="5.0dip" android:paddingRight="15.0dip" android:paddingBottom="5.0dip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="15.0dip" android:text="@string/exit_edit" />
+            </LinearLayout>
+        </RelativeLayout>
+        <View android:background="#40ffffff" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+        <FrameLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/recyclerView" android:paddingBottom="190.0dip" android:visibility="gone" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="fill_parent" android:overScrollMode="never" />
+            <ImageView android:layout_gravity="bottom|center|right" android:id="@id/iv_btn_game" android:layout_width="56.0dip" android:layout_height="56.0dip" android:layout_marginRight="30.0dip" android:layout_marginBottom="140.0dip" android:src="@drawable/btn_game" android:contentDescription="@string/add_clone" android:alpha="0.9" />
+            <ImageView android:layout_gravity="bottom|center|right" android:id="@id/iv_btn_create" android:layout_width="56.0dip" android:layout_height="56.0dip" android:layout_marginRight="30.0dip" android:layout_marginBottom="65.0dip" android:src="@drawable/home_create_en" android:contentDescription="@string/add_clone" android:alpha="0.9" />
+            <FrameLayout android:layout_gravity="end|bottom|center" android:id="@id/fl_create_tip" android:paddingTop="4.0dip" android:visibility="gone" android:clipChildren="false" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="5.0dip" android:layout_marginEnd="30.0dip">
+                <TextView android:textSize="12.0sp" android:textColor="@color/black20" android:background="@drawable/bg_round_white_xl" android:paddingLeft="20.0dip" android:paddingTop="10.0dip" android:paddingRight="20.0dip" android:paddingBottom="10.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:layout_marginBottom="10.0dip" android:text="@string/tap_to_clone" />
+                <View android:layout_gravity="center|right|top" android:background="@color/white" android:layout_width="12.0dip" android:layout_height="12.0dip" android:layout_marginRight="22.0dip" android:rotation="45.0" />
+            </FrameLayout>
+        </FrameLayout>
+    </LinearLayout>
+    <FrameLayout android:layout_gravity="center|right|top" android:id="@id/fl_action_tip" android:visibility="gone" android:clipChildren="false" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="110.0dip" android:layout_marginEnd="30.0dip">
+        <TextView android:textSize="12.0sp" android:textColor="@color/black20" android:background="@drawable/bg_round_white_xl" android:paddingLeft="20.0dip" android:paddingTop="8.0dip" android:paddingRight="20.0dip" android:paddingBottom="8.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="47.0dip" android:layout_marginRight="50.0dip" android:text="@string/get_free_vip" />
+        <View android:layout_gravity="center|right|top" android:background="@color/white" android:layout_width="12.0dip" android:layout_height="12.0dip" android:layout_marginTop="41.0dip" android:layout_marginRight="69.0dip" android:rotation="45.0" />
+    </FrameLayout>
+    <eightbitlab.com.blurview.BlurView android:id="@id/blurView" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <LinearLayout android:orientation="vertical" android:id="@id/ll_search_area" android:background="@drawable/main_bg" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:layout_marginRight="15.0dip" android:layout_marginBottom="10.0dip">
+            <ImageView android:id="@id/iv_btn_search_back" android:paddingLeft="15.0dip" android:paddingRight="15.0dip" android:layout_width="wrap_content" android:layout_height="fill_parent" android:src="@drawable/arrow_left_black" />
+            <LinearLayout android:gravity="center_vertical" android:background="@drawable/bg_round_home_search_btn" android:layout_width="fill_parent" android:layout_height="40.0dip" android:layout_marginRight="10.0dip">
+                <ImageView android:layout_width="15.0dip" android:layout_height="15.0dip" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip" android:src="@drawable/home_search_icon" />
+                <EditText android:textSize="14.0sp" android:textColor="@color/black20" android:textColorHint="@color/black999" android:id="@id/et_search_keyword" android:background="@color/transparent" android:paddingRight="5.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:hint="@string/search_cloned_app" android:lines="1" android:singleLine="true" android:layout_weight="1.0" />
+                <ImageView android:id="@id/iv_btn_search_del" android:paddingLeft="10.0dip" android:paddingRight="15.0dip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="fill_parent" android:src="@drawable/icon_x" android:alpha="0.8" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:id="@id/ll_search_no_result" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <TextView android:textSize="15.0sp" android:textColor="@color/black20" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="100.0dip" android:text="@string/search_no_result" />
+        </LinearLayout>
+        <TextView android:textSize="15.0sp" android:textColor="@color/black20" android:id="@id/tv_tip_serach_all" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="25.0dip" android:layout_marginTop="15.0dip" android:layout_marginRight="25.0dip" android:layout_marginBottom="15.0dip" android:text="@string/all_cloned_apps" />
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/rv_search" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" android:overScrollMode="never" />
+    </LinearLayout>
+</FrameLayout>
